@@ -96,6 +96,10 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
 
     Route::post('/daftar', [PoliController::class, 'submit'])
         ->name('pasien.daftar.submit');
+
+    // Fitur 1: Riwayat Pendaftaran Poli & Detail Pemeriksaan
+    Route::get('/riwayat', [PoliController::class, 'riwayat'])->name('pasien.riwayat');
+    Route::get('/riwayat/{id}', [PoliController::class, 'detailRiwayat'])->name('pasien.riwayat.detail');
 });
 
 Route::middleware(['auth', 'role:dokter'])->prefix('dokter')->group(function () {
