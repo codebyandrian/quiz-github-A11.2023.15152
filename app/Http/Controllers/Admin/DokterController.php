@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\DokterExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
 use App\Models\Poli;
 use App\Models\User;
@@ -96,4 +99,17 @@ class DokterController extends Controller
             ->with('message', 'Data Dokter Berhasil dihapus')
             ->with('type', 'success');
     }
+
+    // Tambahkan method di dalam class DokterController:
+public function exportExcel()
+{
+    return Excel::download(new DokterExport, 'data-dokter.xlsx');
+}
+
+public function exportPdf()
+{
+    $dokters = User::with('poli')->where('role', 'dokter')->get();
+    $pdf = Pdf::loadView('admin.exports.dokter-pdf', compact('dokters'))->setPaper('a4', 'landscape');
+    return $pdf->download('data-dokter.pdf');
+}
 }

@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Exports\ObatExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
 use App\Models\Obat;
 use Illuminate\Http\Request;
@@ -22,9 +25,9 @@ class ObatController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nama_obat' => 'required|string',
+            'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
-            'harga' => 'required|integer',
+            'harga' => 'required|numeric',
         ]);
 
         Obat::create([
@@ -77,4 +80,17 @@ public function update(Request $request, string $id)
             ->with('message', 'Data Obat berhasil di Hapus')
             ->with('type', 'success');
     }
+
+    // Tambahkan method di dalam class ObatController:
+public function exportExcel()
+{
+    return Excel::download(new ObatExport, 'data-obat.xlsx');
+}
+
+public function exportPdf()
+{
+    $obats = Obat::all();
+    $pdf = Pdf::loadView('admin.exports.obat-pdf', compact('obats'));
+    return $pdf->download('data-obat.pdf');
+}
 }
