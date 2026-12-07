@@ -79,7 +79,7 @@ class PasienController extends Controller
 
         return redirect()
             ->route('pasien.index')
-            ->with('message', 'Data Pasien berhasil di Ubah>')
+            ->with('message', 'Data Pasien berhasil di Ubah')
             ->with('type', 'success');
     }
 
