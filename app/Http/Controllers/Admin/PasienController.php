@@ -72,7 +72,7 @@ class PasienController extends Controller
         ];
 
         if ($request->filled('password')) {
-            $pasien->password = Hash::make($request->password);
+            $updateData['password'] = Hash::make($request->password);
         }
 
         $pasien->update($updateData);

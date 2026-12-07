@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Exports\DokterExport;
-use Maatwebsite\Excel\Facades\Excel;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Http\Controllers\Controller;
 use App\Models\Poli;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 
 class DokterController extends Controller
 {
@@ -27,7 +27,7 @@ class DokterController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'nama' => 'required|string|max:255',
             'alamat' => 'required|string',
             'no_ktp' => 'required|string|max:16|unique:users,no_ktp',
@@ -81,7 +81,7 @@ class DokterController extends Controller
         ];
 
         if ($request->filled('password')) {
-            $dokter->password = Hash::make($request->password);
+            $updateData['password'] = Hash::make($request->password);
         }
 
         $dokter->update($updateData);
@@ -100,16 +100,15 @@ class DokterController extends Controller
             ->with('type', 'success');
     }
 
-    // Tambahkan method di dalam class DokterController:
-public function exportExcel()
-{
-    return Excel::download(new DokterExport, 'data-dokter.xlsx');
-}
+    public function exportExcel()
+    {
+        return Excel::download(new DokterExport, 'data-dokter.xlsx');
+    }
 
-public function exportPdf()
-{
-    $dokters = User::with('poli')->where('role', 'dokter')->get();
-    $pdf = Pdf::loadView('admin.exports.dokter-pdf', compact('dokters'))->setPaper('a4', 'landscape');
-    return $pdf->download('data-dokter.pdf');
-}
+    public function exportPdf()
+    {
+        $dokters = User::with('poli')->where('role', 'dokter')->get();
+        $pdf = Pdf::loadView('admin.exports.dokter-pdf', compact('dokters'))->setPaper('a4', 'landscape');
+        return $pdf->download('data-dokter.pdf');
+    }
 }
