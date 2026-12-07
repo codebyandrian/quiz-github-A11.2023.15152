@@ -27,12 +27,14 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
+            'stok' => 'required|integer|min:0',
             'harga' => 'required|numeric',
         ]);
 
         Obat::create([
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
+            'stok' => $request->stok,
             'harga' => $request->harga
         ]);
 
@@ -54,6 +56,7 @@ public function update(Request $request, string $id)
         $request->validate([
             'nama_obat' => 'required|string',
             'kemasan' => 'nullable|string',
+            'stok' => 'required|integer|min:0',
             'harga' => 'required|integer',
         ]);
 
@@ -61,6 +64,7 @@ public function update(Request $request, string $id)
         $obat->update([
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
+            'stok' => $request->stok,
             'harga' => $request->harga
         ]);
 
